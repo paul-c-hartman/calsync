@@ -55,4 +55,14 @@ RSpec.describe Flow do
     expect(flow).not_to be_valid
     expect(flow.errors[:base]).to include('Source and destination calendars must belong to the same user as the flow')
   end
+
+  it 'accepts flow when source and destination belong to the flow user' do
+    user = User.create!(display_name: 'User One')
+
+    source = build_calendar_for(user, 'source-1')
+    destination = build_calendar_for(user, 'destination-1')
+    flow = described_class.new(user: user, source: source, destination: destination)
+
+    expect(flow).to be_valid
+  end
 end

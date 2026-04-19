@@ -18,7 +18,7 @@ Rails.application.config.middleware.use OmniAuth::Builder do
 
   if Rails.env.development?
     provider :developer,
-      fields: [:name, :email],
+      fields: [:name, :email, :admin],
       uid_field: :email
     
     configure do |config|

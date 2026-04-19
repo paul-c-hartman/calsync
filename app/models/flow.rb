@@ -16,6 +16,8 @@ class Flow < ApplicationRecord
   private
 
   def calendars_must_belong_to_user_of_flow
+    return if user.nil? || source.nil? || destination.nil?
+
     if source.user_account.user_id != user_id || destination.user_account.user_id != user_id
       errors.add(:base, "Source and destination calendars must belong to the same user as the flow")
     end

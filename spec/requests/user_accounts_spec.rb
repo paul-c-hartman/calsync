@@ -14,45 +14,49 @@ require 'rails_helper'
 # of tools you can use to make these specs even more expressive, but we're
 # sticking to rails and rspec-rails APIs to keep things simple and stable.
 
-RSpec.describe "/user_accounts" do
-  # This should return the minimal set of attributes required to create a valid
-  # UserAccount. As you add validations to UserAccount, be sure to
-  # adjust the attributes here as well.
-  let(:valid_attributes) {
-    skip("Add a hash of attributes valid for your model")
-  }
+RSpec.describe "/users/:user_id/user_accounts" do
+  let(:user) { create_user! }
+  let(:valid_attributes) do
+    {
+      email: "account@example.com",
+      provider: "google"
+    }
+  end
 
-  let(:invalid_attributes) {
-    skip("Add a hash of attributes invalid for your model")
-  }
+  let(:invalid_attributes) do
+    {
+      email: nil,
+      provider: nil
+    }
+  end
 
   describe "GET /index" do
     it "renders a successful response" do
-      UserAccount.create! valid_attributes
-      get user_accounts_url
+      UserAccount.create!(valid_attributes.merge(user: user))
+      get user_user_accounts_url(user)
       expect(response).to be_successful
     end
   end
 
   describe "GET /show" do
     it "renders a successful response" do
-      user_account = UserAccount.create! valid_attributes
-      get user_account_url(user_account)
+      user_account = UserAccount.create!(valid_attributes.merge(user: user))
+      get user_user_account_url(user, user_account)
       expect(response).to be_successful
     end
   end
 
   describe "GET /new" do
     it "renders a successful response" do
-      get new_user_account_url
+      get new_user_user_account_url(user)
       expect(response).to be_successful
     end
   end
 
   describe "GET /edit" do
     it "renders a successful response" do
-      user_account = UserAccount.create! valid_attributes
-      get edit_user_account_url(user_account)
+      user_account = UserAccount.create!(valid_attributes.merge(user: user))
+      get edit_user_user_account_url(user, user_account)
       expect(response).to be_successful
     end
   end
@@ -61,25 +65,25 @@ RSpec.describe "/user_accounts" do
     context "with valid parameters" do
       it "creates a new UserAccount" do
         expect {
-          post user_accounts_url, params: { user_account: valid_attributes }
+          post user_user_accounts_url(user), params: { user_account: valid_attributes }
         }.to change(UserAccount, :count).by(1)
       end
 
       it "redirects to the created user_account" do
-        post user_accounts_url, params: { user_account: valid_attributes }
-        expect(response).to redirect_to(user_account_url(UserAccount.last))
+        post user_user_accounts_url(user), params: { user_account: valid_attributes }
+        expect(response).to redirect_to(user_user_account_url(user, UserAccount.last))
       end
     end
 
     context "with invalid parameters" do
       it "does not create a new UserAccount" do
         expect {
-          post user_accounts_url, params: { user_account: invalid_attributes }
+          post user_user_accounts_url(user), params: { user_account: invalid_attributes }
         }.not_to change(UserAccount, :count)
       end
 
       it "renders a response with 422 status (i.e. to display the 'new' template)" do
-        post user_accounts_url, params: { user_account: invalid_attributes }
+        post user_user_accounts_url(user), params: { user_account: invalid_attributes }
         expect(response).to have_http_status(:unprocessable_content)
       end
     end
@@ -88,28 +92,32 @@ RSpec.describe "/user_accounts" do
   describe "PATCH /update" do
     context "with valid parameters" do
       let(:new_attributes) {
-        skip("Add a hash of attributes valid for your model")
+        {
+          email: "updated@example.com",
+          provider: "microsoft"
+        }
       }
 
       it "updates the requested user_account" do
-        user_account = UserAccount.create! valid_attributes
-        patch user_account_url(user_account), params: { user_account: new_attributes }
+        user_account = UserAccount.create!(valid_attributes.merge(user: user))
+        patch user_user_account_url(user, user_account), params: { user_account: new_attributes }
         user_account.reload
-        skip("Add assertions for updated state")
+        expect(user_account.email).to eq("updated@example.com")
+        expect(user_account.provider).to eq("microsoft")
       end
 
       it "redirects to the user_account" do
-        user_account = UserAccount.create! valid_attributes
-        patch user_account_url(user_account), params: { user_account: new_attributes }
+        user_account = UserAccount.create!(valid_attributes.merge(user: user))
+        patch user_user_account_url(user, user_account), params: { user_account: new_attributes }
         user_account.reload
-        expect(response).to redirect_to(user_account_url(user_account))
+        expect(response).to redirect_to(user_user_account_url(user, user_account))
       end
     end
 
     context "with invalid parameters" do
       it "renders a response with 422 status (i.e. to display the 'edit' template)" do
-        user_account = UserAccount.create! valid_attributes
-        patch user_account_url(user_account), params: { user_account: invalid_attributes }
+        user_account = UserAccount.create!(valid_attributes.merge(user: user))
+        patch user_user_account_url(user, user_account), params: { user_account: invalid_attributes }
         expect(response).to have_http_status(:unprocessable_content)
       end
     end
@@ -117,16 +125,16 @@ RSpec.describe "/user_accounts" do
 
   describe "DELETE /destroy" do
     it "destroys the requested user_account" do
-      user_account = UserAccount.create! valid_attributes
+      user_account = UserAccount.create!(valid_attributes.merge(user: user))
       expect {
-        delete user_account_url(user_account)
+        delete user_user_account_url(user, user_account)
       }.to change(UserAccount, :count).by(-1)
     end
 
     it "redirects to the user_accounts list" do
-      user_account = UserAccount.create! valid_attributes
-      delete user_account_url(user_account)
-      expect(response).to redirect_to(user_accounts_url)
+      user_account = UserAccount.create!(valid_attributes.merge(user: user))
+      delete user_user_account_url(user, user_account)
+      expect(response).to redirect_to(user_user_accounts_url(user))
     end
   end
 end

@@ -116,19 +116,19 @@ end
 class RSpec::Rails::Railtie < ::Rails::Railtie
   private
 
-  # pkg:gem/rspec-rails#lib/rspec-rails.rb:68
+  # pkg:gem/rspec-rails#lib/rspec-rails.rb:69
   def config_default_preview_path(options); end
 
   # @return [Boolean]
   #
-  # pkg:gem/rspec-rails#lib/rspec-rails.rb:57
+  # pkg:gem/rspec-rails#lib/rspec-rails.rb:59
   def config_preview_path?(options); end
 
-  # pkg:gem/rspec-rails#lib/rspec-rails.rb:50
+  # pkg:gem/rspec-rails#lib/rspec-rails.rb:52
   def setup_preview_path(app); end
 
   # @return [Boolean]
   #
-  # pkg:gem/rspec-rails#lib/rspec-rails.rb:81
+  # pkg:gem/rspec-rails#lib/rspec-rails.rb:75
   def supports_action_mailer_previews?(config); end
 end

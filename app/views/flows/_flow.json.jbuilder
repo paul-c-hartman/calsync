@@ -1,2 +1,2 @@
 json.extract! flow, :id, :created_at, :updated_at
-json.url flow_url(flow, format: :json)
+json.url user_flow_url(@user, flow, format: :json)

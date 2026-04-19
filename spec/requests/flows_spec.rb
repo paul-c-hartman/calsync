@@ -14,45 +14,55 @@ require 'rails_helper'
 # of tools you can use to make these specs even more expressive, but we're
 # sticking to rails and rspec-rails APIs to keep things simple and stable.
 
-RSpec.describe "/flows" do
-  # This should return the minimal set of attributes required to create a valid
-  # Flow. As you add validations to Flow, be sure to
-  # adjust the attributes here as well.
-  let(:valid_attributes) {
-    skip("Add a hash of attributes valid for your model")
-  }
+RSpec.describe "/users/:user_id/flows" do
+  let(:user) { create_user! }
+  let(:source_account) { UserAccount.create!(user: user, email: "source@example.com", provider: "google") }
+  let(:destination_account) { UserAccount.create!(user: user, email: "destination@example.com", provider: "google") }
+  let(:source_calendar) { Calendar.create!(user_account: source_account, provider_id: "source-calendar") }
+  let(:destination_calendar) { Calendar.create!(user_account: destination_account, provider_id: "destination-calendar") }
 
-  let(:invalid_attributes) {
-    skip("Add a hash of attributes invalid for your model")
-  }
+  let(:valid_attributes) do
+    {
+      source_calendar_id: source_calendar.id,
+      destination_calendar_id: destination_calendar.id,
+      label: "Sync Work"
+    }
+  end
+
+  let(:invalid_attributes) do
+    {
+      source_calendar_id: nil,
+      destination_calendar_id: nil
+    }
+  end
 
   describe "GET /index" do
     it "renders a successful response" do
-      Flow.create! valid_attributes
-      get flows_url
+      Flow.create!(valid_attributes.merge(user: user))
+      get user_flows_url(user)
       expect(response).to be_successful
     end
   end
 
   describe "GET /show" do
     it "renders a successful response" do
-      flow = Flow.create! valid_attributes
-      get flow_url(flow)
+      flow = Flow.create!(valid_attributes.merge(user: user))
+      get user_flow_url(user, flow)
       expect(response).to be_successful
     end
   end
 
   describe "GET /new" do
     it "renders a successful response" do
-      get new_flow_url
+      get new_user_flow_url(user)
       expect(response).to be_successful
     end
   end
 
   describe "GET /edit" do
     it "renders a successful response" do
-      flow = Flow.create! valid_attributes
-      get edit_flow_url(flow)
+      flow = Flow.create!(valid_attributes.merge(user: user))
+      get edit_user_flow_url(user, flow)
       expect(response).to be_successful
     end
   end
@@ -61,25 +71,46 @@ RSpec.describe "/flows" do
     context "with valid parameters" do
       it "creates a new Flow" do
         expect {
-          post flows_url, params: { flow: valid_attributes }
+          post user_flows_url(user), params: { flow: valid_attributes }
         }.to change(Flow, :count).by(1)
       end
 
       it "redirects to the created flow" do
-        post flows_url, params: { flow: valid_attributes }
-        expect(response).to redirect_to(flow_url(Flow.last))
+        post user_flows_url(user), params: { flow: valid_attributes }
+        expect(response).to redirect_to(user_flow_url(user, Flow.last))
+      end
+
+      it "succeeds when source and destination calendars belong to flow user" do
+        post user_flows_url(user), params: { flow: valid_attributes }
+
+        expect(response).to have_http_status(:found)
+        expect(Flow.last.user).to eq(user)
       end
     end
 
     context "with invalid parameters" do
       it "does not create a new Flow" do
         expect {
-          post flows_url, params: { flow: invalid_attributes }
+          post user_flows_url(user), params: { flow: invalid_attributes }
         }.not_to change(Flow, :count)
       end
 
       it "renders a response with 422 status (i.e. to display the 'new' template)" do
-        post flows_url, params: { flow: invalid_attributes }
+        post user_flows_url(user), params: { flow: invalid_attributes }
+        expect(response).to have_http_status(:unprocessable_content)
+      end
+
+      it "fails when calendars do not belong to flow user" do
+        outsider = create_user!
+        outsider_account = UserAccount.create!(user: outsider, email: "outsider@example.com", provider: "google")
+        outsider_calendar = Calendar.create!(user_account: outsider_account, provider_id: "outsider-calendar")
+
+        expect {
+          post user_flows_url(user), params: {
+            flow: { source_calendar_id: source_calendar.id, destination_calendar_id: outsider_calendar.id, label: "Invalid ownership" }
+          }
+        }.not_to change(Flow, :count)
+
         expect(response).to have_http_status(:unprocessable_content)
       end
     end
@@ -88,28 +119,30 @@ RSpec.describe "/flows" do
   describe "PATCH /update" do
     context "with valid parameters" do
       let(:new_attributes) {
-        skip("Add a hash of attributes valid for your model")
+        {
+          label: "Updated flow label"
+        }
       }
 
       it "updates the requested flow" do
-        flow = Flow.create! valid_attributes
-        patch flow_url(flow), params: { flow: new_attributes }
+        flow = Flow.create!(valid_attributes.merge(user: user))
+        patch user_flow_url(user, flow), params: { flow: new_attributes }
         flow.reload
-        skip("Add assertions for updated state")
+        expect(flow.label).to eq("Updated flow label")
       end
 
       it "redirects to the flow" do
-        flow = Flow.create! valid_attributes
-        patch flow_url(flow), params: { flow: new_attributes }
+        flow = Flow.create!(valid_attributes.merge(user: user))
+        patch user_flow_url(user, flow), params: { flow: new_attributes }
         flow.reload
-        expect(response).to redirect_to(flow_url(flow))
+        expect(response).to redirect_to(user_flow_url(user, flow))
       end
     end
 
     context "with invalid parameters" do
       it "renders a response with 422 status (i.e. to display the 'edit' template)" do
-        flow = Flow.create! valid_attributes
-        patch flow_url(flow), params: { flow: invalid_attributes }
+        flow = Flow.create!(valid_attributes.merge(user: user))
+        patch user_flow_url(user, flow), params: { flow: invalid_attributes }
         expect(response).to have_http_status(:unprocessable_content)
       end
     end
@@ -117,16 +150,16 @@ RSpec.describe "/flows" do
 
   describe "DELETE /destroy" do
     it "destroys the requested flow" do
-      flow = Flow.create! valid_attributes
+      flow = Flow.create!(valid_attributes.merge(user: user))
       expect {
-        delete flow_url(flow)
+        delete user_flow_url(user, flow)
       }.to change(Flow, :count).by(-1)
     end
 
     it "redirects to the flows list" do
-      flow = Flow.create! valid_attributes
-      delete flow_url(flow)
-      expect(response).to redirect_to(flows_url)
+      flow = Flow.create!(valid_attributes.merge(user: user))
+      delete user_flow_url(user, flow)
+      expect(response).to redirect_to(user_flows_url(user))
     end
   end
 end

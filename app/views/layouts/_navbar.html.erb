@@ -1,0 +1,17 @@
+<nav class="bg-gray-800 text-white p-4">
+  <div class="container mx-auto flex items-center justify-between">
+    <div class="text-lg font-bold">
+      <%= link_to "CalSync", root_path, class: "hover:text-gray-300" %>
+    </div>
+    <div class="space-x-4">
+      <% if user_signed_in? %>
+        <% if user_admin? %>
+          <%= link_to "Manage Users", users_path, class: "hover:text-gray-300" %>
+        <% end %>
+        <%= link_to "Logout", logout_path, data: { turbo_method: :delete }, class: "hover:text-gray-300" %>
+      <% else %>
+        <%= link_to "Login", login_path, class: "hover:text-gray-300" %>
+      <% end %>
+    </div>
+  </div>
+</nav>

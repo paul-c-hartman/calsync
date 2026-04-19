@@ -24,6 +24,16 @@
   </head>
 
   <body>
+    <%= render "layouts/navbar" %>
+
+    <div id="flash-messages" class="fixed top-16 left-4 z-50 space-y-2">
+      <% flash.each do |type, message| %>
+        <div class="px-4 py-2 rounded shadow text-white <%= flash_class(type) %>">
+          <%= message %>
+        </div>
+      <% end %>
+    </div>
+
     <main class="container mx-auto mt-28 px-5 flex">
       <%= yield %>
     </main>

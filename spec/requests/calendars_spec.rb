@@ -14,45 +14,49 @@ require 'rails_helper'
 # of tools you can use to make these specs even more expressive, but we're
 # sticking to rails and rspec-rails APIs to keep things simple and stable.
 
-RSpec.describe "/calendars" do
-  # This should return the minimal set of attributes required to create a valid
-  # Calendar. As you add validations to Calendar, be sure to
-  # adjust the attributes here as well.
-  let(:valid_attributes) {
-    skip("Add a hash of attributes valid for your model")
-  }
+RSpec.describe "/users/:user_id/calendars" do
+  let(:user_account) { create_user_account! }
+  let(:user) { user_account.user }
+  let(:valid_attributes) do
+    {
+      provider_id: "calendar-123",
+      label: "Primary"
+    }
+  end
 
-  let(:invalid_attributes) {
-    skip("Add a hash of attributes invalid for your model")
-  }
+  let(:invalid_attributes) do
+    {
+      provider_id: nil
+    }
+  end
 
   describe "GET /index" do
     it "renders a successful response" do
-      Calendar.create! valid_attributes
-      get calendars_url
+      Calendar.create!(valid_attributes.merge(user_account: user_account))
+      get user_calendars_url(user)
       expect(response).to be_successful
     end
   end
 
   describe "GET /show" do
     it "renders a successful response" do
-      calendar = Calendar.create! valid_attributes
-      get calendar_url(calendar)
+      calendar = Calendar.create!(valid_attributes.merge(user_account: user_account))
+      get user_user_account_calendar_url(user, user_account, calendar)
       expect(response).to be_successful
     end
   end
 
   describe "GET /new" do
     it "renders a successful response" do
-      get new_calendar_url
+      get new_user_user_account_calendar_url(user, user_account)
       expect(response).to be_successful
     end
   end
 
   describe "GET /edit" do
     it "renders a successful response" do
-      calendar = Calendar.create! valid_attributes
-      get edit_calendar_url(calendar)
+      calendar = Calendar.create!(valid_attributes.merge(user_account: user_account))
+      get edit_user_user_account_calendar_url(user, user_account, calendar)
       expect(response).to be_successful
     end
   end
@@ -61,25 +65,25 @@ RSpec.describe "/calendars" do
     context "with valid parameters" do
       it "creates a new Calendar" do
         expect {
-          post calendars_url, params: { calendar: valid_attributes }
+          post user_user_account_calendars_url(user, user_account), params: { calendar: valid_attributes }
         }.to change(Calendar, :count).by(1)
       end
 
       it "redirects to the created calendar" do
-        post calendars_url, params: { calendar: valid_attributes }
-        expect(response).to redirect_to(calendar_url(Calendar.last))
+        post user_user_account_calendars_url(user, user_account), params: { calendar: valid_attributes }
+        expect(response).to redirect_to(user_calendars_url(user))
       end
     end
 
     context "with invalid parameters" do
       it "does not create a new Calendar" do
         expect {
-          post calendars_url, params: { calendar: invalid_attributes }
+          post user_user_account_calendars_url(user, user_account), params: { calendar: invalid_attributes }
         }.not_to change(Calendar, :count)
       end
 
       it "renders a response with 422 status (i.e. to display the 'new' template)" do
-        post calendars_url, params: { calendar: invalid_attributes }
+        post user_user_account_calendars_url(user, user_account), params: { calendar: invalid_attributes }
         expect(response).to have_http_status(:unprocessable_content)
       end
     end
@@ -88,28 +92,30 @@ RSpec.describe "/calendars" do
   describe "PATCH /update" do
     context "with valid parameters" do
       let(:new_attributes) {
-        skip("Add a hash of attributes valid for your model")
+        {
+          label: "Renamed calendar"
+        }
       }
 
       it "updates the requested calendar" do
-        calendar = Calendar.create! valid_attributes
-        patch calendar_url(calendar), params: { calendar: new_attributes }
+        calendar = Calendar.create!(valid_attributes.merge(user_account: user_account))
+        patch user_user_account_calendar_url(user, user_account, calendar), params: { calendar: new_attributes }
         calendar.reload
-        skip("Add assertions for updated state")
+        expect(calendar.label).to eq("Renamed calendar")
       end
 
       it "redirects to the calendar" do
-        calendar = Calendar.create! valid_attributes
-        patch calendar_url(calendar), params: { calendar: new_attributes }
+        calendar = Calendar.create!(valid_attributes.merge(user_account: user_account))
+        patch user_user_account_calendar_url(user, user_account, calendar), params: { calendar: new_attributes }
         calendar.reload
-        expect(response).to redirect_to(calendar_url(calendar))
+        expect(response).to redirect_to(user_calendars_url(user))
       end
     end
 
     context "with invalid parameters" do
       it "renders a response with 422 status (i.e. to display the 'edit' template)" do
-        calendar = Calendar.create! valid_attributes
-        patch calendar_url(calendar), params: { calendar: invalid_attributes }
+        calendar = Calendar.create!(valid_attributes.merge(user_account: user_account))
+        patch user_user_account_calendar_url(user, user_account, calendar), params: { calendar: invalid_attributes }
         expect(response).to have_http_status(:unprocessable_content)
       end
     end
@@ -117,16 +123,16 @@ RSpec.describe "/calendars" do
 
   describe "DELETE /destroy" do
     it "destroys the requested calendar" do
-      calendar = Calendar.create! valid_attributes
+      calendar = Calendar.create!(valid_attributes.merge(user_account: user_account))
       expect {
-        delete calendar_url(calendar)
+        delete user_user_account_calendar_url(user, user_account, calendar)
       }.to change(Calendar, :count).by(-1)
     end
 
     it "redirects to the calendars list" do
-      calendar = Calendar.create! valid_attributes
-      delete calendar_url(calendar)
-      expect(response).to redirect_to(calendars_url)
+      calendar = Calendar.create!(valid_attributes.merge(user_account: user_account))
+      delete user_user_account_calendar_url(user, user_account, calendar)
+      expect(response).to redirect_to(user_calendars_url(user))
     end
   end
 end

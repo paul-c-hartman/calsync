@@ -42,6 +42,9 @@ class ApplicationController
     def require_authentication(resource: T.unsafe(nil)); end
 
     sig { returns(T.untyped) }
+    def user_admin?; end
+
+    sig { returns(T.untyped) }
     def user_signed_in?; end
   end
 

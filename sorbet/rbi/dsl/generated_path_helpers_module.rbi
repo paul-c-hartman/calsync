@@ -19,28 +19,22 @@ module GeneratedPathHelpersModule
   def auth_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
-  def calendar_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def calendars_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def edit_calendar_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
   def edit_flow_filter_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def edit_flow_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def edit_flow_transform_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
-  def edit_user_account_path(*args); end
+  def edit_user_flow_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def edit_user_path(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
+  def edit_user_user_account_calendar_path(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
+  def edit_user_user_account_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def flow_filter_path(*args); end
@@ -49,16 +43,10 @@ module GeneratedPathHelpersModule
   def flow_filters_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
-  def flow_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
   def flow_transform_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def flow_transforms_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def flows_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def login_path(*args); end
@@ -67,13 +55,7 @@ module GeneratedPathHelpersModule
   def logout_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
-  def new_calendar_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
   def new_flow_filter_path(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def new_flow_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def new_flow_transform_path(*args); end
@@ -85,10 +67,16 @@ module GeneratedPathHelpersModule
   def new_rails_conductor_inbound_email_source_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
-  def new_user_account_path(*args); end
+  def new_user_flow_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def new_user_path(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
+  def new_user_user_account_calendar_path(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
+  def new_user_user_account_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def pages_about_path(*args); end
@@ -190,13 +178,28 @@ module GeneratedPathHelpersModule
   def update_rails_disk_service_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
-  def user_account_path(*args); end
+  def user_calendars_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
-  def user_accounts_path(*args); end
+  def user_flow_path(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
+  def user_flows_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def user_path(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
+  def user_user_account_calendar_path(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
+  def user_user_account_calendars_path(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
+  def user_user_account_path(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
+  def user_user_accounts_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def users_path(*args); end

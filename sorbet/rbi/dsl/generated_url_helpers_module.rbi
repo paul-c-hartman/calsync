@@ -19,28 +19,22 @@ module GeneratedUrlHelpersModule
   def auth_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
-  def calendar_url(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def calendars_url(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def edit_calendar_url(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
   def edit_flow_filter_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def edit_flow_transform_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
-  def edit_flow_url(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def edit_user_account_url(*args); end
+  def edit_user_flow_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def edit_user_url(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
+  def edit_user_user_account_calendar_url(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
+  def edit_user_user_account_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def flow_filter_url(*args); end
@@ -55,19 +49,10 @@ module GeneratedUrlHelpersModule
   def flow_transforms_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
-  def flow_url(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def flows_url(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
   def login_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def logout_url(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
-  def new_calendar_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def new_flow_filter_url(*args); end
@@ -76,19 +61,22 @@ module GeneratedUrlHelpersModule
   def new_flow_transform_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
-  def new_flow_url(*args); end
-
-  sig { params(args: T.untyped).returns(String) }
   def new_rails_conductor_inbound_email_source_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def new_rails_conductor_inbound_email_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
-  def new_user_account_url(*args); end
+  def new_user_flow_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def new_user_url(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
+  def new_user_user_account_calendar_url(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
+  def new_user_user_account_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def pages_about_url(*args); end
@@ -190,13 +178,28 @@ module GeneratedUrlHelpersModule
   def update_rails_disk_service_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
-  def user_account_url(*args); end
+  def user_calendars_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
-  def user_accounts_url(*args); end
+  def user_flow_url(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
+  def user_flows_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def user_url(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
+  def user_user_account_calendar_url(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
+  def user_user_account_calendars_url(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
+  def user_user_account_url(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
+  def user_user_accounts_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
   def users_url(*args); end

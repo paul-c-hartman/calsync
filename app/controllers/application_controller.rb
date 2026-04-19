@@ -4,7 +4,7 @@ class ApplicationController < ActionController::Base
   before_action :check_session_timeout
   before_action :update_session_timestamp
 
-  helper_method :current_user, :user_signed_in?, :require_authentication
+  helper_method :current_user, :user_signed_in?, :user_admin?, :require_authentication
 
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
@@ -30,6 +30,10 @@ class ApplicationController < ActionController::Base
 
   def user_signed_in?
     !!current_user
+  end
+
+  def user_admin?
+    current_user&.admin?
   end
 
   def current_user

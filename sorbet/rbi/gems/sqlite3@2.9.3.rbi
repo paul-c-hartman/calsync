@@ -9,7 +9,6 @@ module Process
   extend ::FFI::ModernForkTracking
   extend ::SQLite3::ForkSafety::CoreExt
   extend ::ActiveSupport::ForkTracker::CoreExt
-  extend ::Bundler::ConnectionPool::ForkTracker
 end
 
 # pkg:gem/sqlite3#lib/sqlite3.rb:4

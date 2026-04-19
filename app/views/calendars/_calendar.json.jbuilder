@@ -1,2 +1,2 @@
 json.extract! calendar, :id, :created_at, :updated_at
-json.url calendar_url(calendar, format: :json)
+json.url user_user_account_calendar_url(@user, calendar.user_account, calendar, format: :json)

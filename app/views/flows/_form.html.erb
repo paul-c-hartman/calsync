@@ -1,4 +1,4 @@
-<%= form_with(model: flow, class: "contents") do |form| %>
+<%= form_with(model: [ user, flow ], class: "contents") do |form| %>
   <% if flow.errors.any? %>
     <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
       <h2><%= pluralize(flow.errors.count, "error") %> prohibited this flow from being saved:</h2>
