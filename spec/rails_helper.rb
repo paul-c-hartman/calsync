@@ -12,6 +12,33 @@ abort("The Rails environment is running in production mode!") if Rails.env.produ
 require 'rspec/rails'
 # Add additional requires below this line. Rails is not loaded until this point!
 
+# Mock the OmniAuth response for testing
+OmniAuth.config.test_mode = true
+OmniAuth.config.mock_auth = {
+  test_provider: OmniAuth::AuthHash.new({
+    provider: "test_provider",
+    info: {
+      name: "Test User",
+      email: "test@example.com"
+    }
+  }),
+  google_oauth2: OmniAuth::AuthHash.new({
+    provider: "google_oauth2",
+    info: {
+      name: "Google User",
+      email: "test@gmail.com"
+    }
+  }),
+  microsoft_graph: OmniAuth::AuthHash.new({
+    provider: "microsoft_graph",
+    info: {
+      name: "Microsoft User",
+      email: "test@microsoft.com"
+    }
+  })
+}
+
+
 # Requires supporting ruby files with custom matchers and macros, etc, in
 # spec/support/ and its subdirectories. Files matching `spec/**/*_spec.rb` are
 # run as spec files by default. This means that files in spec/support that end
